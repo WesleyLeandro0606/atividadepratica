@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Luxe | Estética Canina & Spa Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">PET<span>LUXE</span></div>
+            <nav class="nav-menu">
+                <a href="#servicos">Serviços VIP</a>
+                <a href="#diferenciais">Diferenciais</a>
+                <a href="#agendar" class="btn-nav">Agendamento</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>O SPA de Alta Estética que o seu Pet merece</h1>
+                <p>Experiência premium de Banho e Tosa executada por profissionais certificados. Um ambiente ultra-higienizado, calmo e projetado para o bem-estar do seu melhor amigo.</p>
+                <a href="#agendar" class="btn-cta neon-pulse">Agendar Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="servicos">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços Exclusivos</h2>
+            <p class="section-subtitle">Procedimentos sob medida com foco no carinho, biossegurança e alto padrão.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?q=80&w=600" alt="Banho Premium">
+                    </div>
+                    <div class="card-content">
+                        <span class="duration">⏱️ Duração: 1h00</span>
+                        <h3>Banho Terapêutico</h3>
+                        <p>Higienização profunda com ozonoterapia, shampoo hipoalergênico importado, secagem silenciosa, limpeza auricular e corte de unhas.</p>
+                        <div class="card-footer">
+                            <span class="price">R$ 130</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card featured">
+                    <span class="badge-gold">Mais Vendido</span>
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=600" alt="Banho e Tosa Completa">
+                    </div>
+                    <div class="card-content">
+                        <span class="duration">⏱️ Duração: 1h30</span>
+                        <h3>Banho e Tosa Completa</h3>
+                        <p>Nosso tratamento assinatura. Inclui o Banho Terapêutico, hidratação profunda da pelagem com óleos essenciais e a Tosa Higiênica ou da raça.</p>
+                        <div class="card-footer">
+                            <span class="price">R$ 220</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1527362950785-f487a7c1fe48?q=80&w=600" alt="Tosa de Elite na Tesoura">
+                    </div>
+                    <div class="card-content">
+                        <span class="duration">⏱️ Duração: 2h00</span>
+                        <h3>Tosa de Elite na Tesoura</h3>
+                        <p>Trabalho inteiramente artesanal focado nos padrões internacionais ou estilizados da raça do seu cão, feito com tesouras cirúrgicas premium.</p>
+                        <div class="card-footer">
+                            <span class="price">R$ 290</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section" id="agendar">
+        <div class="booking-container">
+            <h2 class="section-title">Reserve um Horário VIP</h2>
+            <p class="section-subtitle">Escolha o melhor momento para o atendimento exclusivo do seu pet.</p>
+            
+            <form id="formAgendamento" class="booking-form">
+                <div class="form-group">
+                    <label for="nomeTutor">Nome do Tutor</label>
+                    <input type="text" id="nomeTutor" class="form-control" placeholder="Seu nome completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">Telefone Celular (WhatsApp)</label>
+                    <input type="text" id="telefone" class="form-control" placeholder="(11) 99999-9999" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nomePet">Nome do Pet</label>
+                    <input type="text" id="nomePet" class="form-control" placeholder="Ex: Apollo, Luna..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dataAgendamento">Data do Atendimento</label>
+                    <input type="date" id="dataAgendamento" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn-submit neon-pulse">Confirmar Agendamento</button>
+            </form>
+            
+            <div id="msgSucesso" class="success-message"></div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Pet Luxe Premium Style. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

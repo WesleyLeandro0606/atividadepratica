@@ -1,0 +1,431 @@
+/* ====================================================
+   VARIÁVEIS DE COR E CONFIGURAÇÕES GERAIS
+   ==================================================== */
+:root {
+    --primary-dark: #0f172a;    /* Azul Marinho Premium */
+    --luxury-gold: #c5a85c;     /* Dourado Soft Elegante */
+    --bg-light: #fafafa;        /* Fundo Limpo Clean */
+    --white: #ffffff;
+    --text-dark: #1e293b;       /* Grafite para leitura confortável */
+    --text-light: #64748b;
+    --neon-accent: #00ff9d;     /* Verde Neon Esmeralda para Conversão */
+    --neon-accent-hover: #00e68e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ====================================================
+   HEADER & NAVBAR (FLEXBOX)
+   ==================================================== */
+.main-header {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--luxury-gold);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--luxury-gold);
+}
+
+.btn-nav {
+    border: 1px solid var(--primary-dark);
+    padding: 8px 20px;
+    border-radius: 50px;
+    transition: all 0.3s ease !important;
+}
+
+.btn-nav:hover {
+    background-color: var(--primary-dark);
+    color: var(--white) !important;
+}
+
+/* ====================================================
+   HERO SECTION
+   ==================================================== */
+.hero-section {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.7) 100%), 
+                url('https://images.unsplash.com/photo-1601758228041-f3b2795255f1?q=80&w=1920') no-repeat center center/cover;
+    padding: 220px 20px 140px 20px;
+    color: var(--white);
+    text-align: center;
+}
+
+.hero-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-content h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    color: #cbd5e1;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+/* ANIMAÇÃO KEYFRAMES: PULSAÇÃO NEON SUAVE */
+@keyframes neon-pulse-animation {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.6);
+        transform: scale(1);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(0, 255, 157, 0);
+        transform: scale(1.02);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 157, 0);
+        transform: scale(1);
+    }
+}
+
+.btn-cta, .btn-submit {
+    background-color: var(--neon-accent);
+    color: var(--primary-dark);
+    border: none;
+    padding: 16px 40px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease;
+    animation: neon-pulse-animation 2.5s infinite ease-in-out;
+}
+
+.btn-cta:hover, .btn-submit:hover {
+    background-color: var(--neon-accent-hover);
+}
+
+/* ====================================================
+   SEÇÃO DE SERVIÇOS (CSS GRID)
+   ==================================================== */
+.services-section {
+    padding: 120px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.4rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1.05rem;
+    margin-bottom: 60px;
+    font-weight: 300;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+.service-card {
+    background-color: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    border: 1px solid #f1f5f9;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+}
+
+/* Destaque do Serviço Principal */
+.service-card.featured {
+    border: 2px solid var(--luxury-gold);
+}
+
+/* Selo Mais Vendido */
+.badge-gold {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: var(--luxury-gold);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 6px 16px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(197, 168, 92, 0.3);
+}
+
+.card-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.duration {
+    color: var(--luxury-gold);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.card-content h3 {
+    font-size: 1.35rem;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.card-footer {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 15px;
+}
+
+.price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* ====================================================
+   SEÇÃO DE FORMULÁRIO (FLEXBOX)
+   ==================================================== */
+.booking-section {
+    background-color: var(--white);
+    border-top: 1px solid #f1f5f9;
+    padding: 120px 20px;
+}
+
+.booking-container {
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: var(--bg-light);
+    padding: 50px;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--white);
+    color: var(--text-dark);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--luxury-gold);
+    box-shadow: 0 0 0 4px rgba(197, 168, 92, 0.1);
+}
+
+.btn-submit {
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+    margin-top: 10px;
+}
+
+/* Feedback de Sucesso */
+.success-message {
+    display: none;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* ====================================================
+   FOOTER
+   ==================================================== */
+.main-footer {
+    background-color: var(--primary-dark);
+    color: #94a3b8;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* ====================================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ==================================================== */
+
+/* Dispositivos Médios (Tablets até 768px) */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    
+    .nav-menu {
+        gap: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.4rem;
+    }
+
+    .booking-container {
+        padding: 30px 20px;
+    }
+    
+    .services-section, .booking-section {
+        padding: 80px 0;
+    }
+}
+
+/* Dispositivos Pequenos (Smartphones até 480px) */
+@media (max-width: 480px) {
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .btn-nav {
+        display: none; /* Simplifica a UI mobile focando no CTA principal */
+    }
+
+    .hero-content h1 {
+        font-size: 1.9rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
